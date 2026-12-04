@@ -36,8 +36,8 @@ export function Stage({
   const [size, setSize] = useState({ width: 960, height: 600 });
   const view = viewport(size.width, size.height, zoom);
   const texture = useMemo(
-    () => makeTexture(room, run.rail, run.pose, mode),
-    [room, run.rail, run.pose, mode],
+    () => makeTexture(room, run.mech, run.pose, mode),
+    [room, run.mech, run.pose, mode],
   );
   useEffect(() => {
     const node = canvas.current;
@@ -136,6 +136,29 @@ export function Stage({
       <div className="stage-label">
         <ScanLine size={16} />
         <span>观察台 / {room.code}</span>
+      </div>
+      <div className="mech-readout" aria-label="实时机械读数">
+        <div className="readout-row">
+          <span>实际底板</span>
+          <strong>{run.mech.plate.toFixed(1)} 格</strong>
+        </div>
+        <div className="readout-row">
+          <span>把手甲/乙</span>
+          <strong>
+            {run.mech.handles[0].toFixed(0)} / {run.mech.handles[1].toFixed(0)}
+          </strong>
+        </div>
+        <div className="readout-row">
+          <span>接触</span>
+          <strong>
+            {run.mech.contacts
+              .map((kind) =>
+                kind === "free" ? "空程" : kind === "push" ? "正齿" : "反齿",
+              )
+              .join(" / ")}
+          </strong>
+        </div>
+        {run.mech.locked && <em className="locked-tag">定位销已入槽</em>}
       </div>
       <div className="zoom-control" aria-label="画面缩放">
         <button

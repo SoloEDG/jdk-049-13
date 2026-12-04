@@ -7,7 +7,10 @@
     "dev": "vite --host 0.0.0.0",
     "typecheck": "tsc --noEmit",
     "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 0.0.0.0",
+    "verify:physics": "esbuild verify/physics-check.ts --bundle --platform=node --format=esm --outfile=node_modules/.physics-check.mjs && node node_modules/.physics-check.mjs",
+    "verify:storage": "esbuild verify/storage-check.ts --bundle --platform=node --format=esm --external:jsdom --outfile=node_modules/.storage-check.mjs && node node_modules/.storage-check.mjs",
+    "verify:smoke": "esbuild verify/smoke.tsx --bundle --platform=node --format=cjs --loader:.tsx=tsx --jsx=automatic --external:jsdom --outfile=node_modules/.smoke.cjs && node node_modules/.smoke.cjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
@@ -19,6 +22,8 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^5.1.0",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.0.1",
     "typescript": "~5.9.3",
     "vite": "^7.2.2"
   }

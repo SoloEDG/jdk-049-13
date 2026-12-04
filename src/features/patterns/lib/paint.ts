@@ -1,5 +1,5 @@
 import { FILTER, PLATE, WORLD } from "@/shared/space";
-import type { LayerMode, Pose, Room } from "@/shared/types";
+import type { LayerMode, MechState, Pose, Room } from "@/shared/types";
 import { hitFilter } from "@/features/filter";
 import { filterPhase, platePhase } from "./optics";
 
@@ -7,7 +7,7 @@ const textureWidth = 768;
 const textureHeight = 480;
 export function makeTexture(
   room: Room,
-  rail: number,
+  mech: MechState,
   pose: Pose,
   mode: LayerMode,
 ) {
@@ -32,7 +32,7 @@ export function makeTexture(
       const i = (row * textureWidth + col) * 4;
       let shade = 0;
       const a =
-        base && mode !== "filter" ? platePhase(room, rail, point) : null;
+        base && mode !== "filter" ? platePhase(room, mech, point) : null;
       const b =
         filter && mode !== "plate" ? filterPhase(room, pose, point) : null;
       if (a !== null && b !== null) {

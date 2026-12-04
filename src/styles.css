@@ -244,6 +244,39 @@ canvas:focus-visible {
   background: #252e24e8;
   pointer-events: none;
 }
+.mech-readout {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  min-width: 158px;
+  padding: 9px 11px;
+  background: #252e24e8;
+  color: #e3eccf;
+  font-size: 11px;
+  display: grid;
+  gap: 5px;
+  pointer-events: none;
+}
+.readout-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+.readout-row span {
+  color: #9fb093;
+}
+.readout-row strong {
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 600;
+}
+.locked-tag {
+  color: #e7ff96;
+  font-style: normal;
+  font-size: 10.5px;
+  border-top: 1px solid #46533f;
+  padding-top: 5px;
+  text-align: center;
+}
 .zoom-control {
   position: absolute;
   display: flex;
@@ -413,6 +446,303 @@ canvas:focus-visible {
   line-height: 1.7;
   margin-top: 11px;
   color: #43573e;
+}
+
+/* ---------- 双段滑轨 ---------- */
+.mech-panel {
+  border-top: 1px solid #acae9c;
+  padding-top: 16px;
+}
+.mech-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #242a24;
+  border: 1px solid #384338;
+  border-radius: 5px;
+}
+.mech-handle {
+  pointer-events: none;
+}
+.mech-detent {
+  cursor: pointer;
+  transition: r 0.12s ease;
+}
+.mech-detent:hover {
+  stroke: #e7ff96;
+  stroke-width: 2;
+}
+.mech-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 11px;
+  align-items: center;
+}
+.mech-btn-group {
+  display: flex;
+  border: 1px solid #b5bba7;
+  border-radius: 4px;
+  overflow: hidden;
+}
+button.mini {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-right: 1px solid #b5bba7;
+  background: var(--paper);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.mech-btn-group button.mini:last-child {
+  border-right: 0;
+}
+button.mini.icon {
+  padding: 0 9px;
+}
+button.mini.warn {
+  border: 1px solid #b58a8a;
+  border-radius: 4px;
+  background: #f0e2dc;
+}
+button.mini.lock {
+  border: 1px solid #33432b;
+  border-radius: 4px;
+  background: #d3dfb7;
+  margin-left: auto;
+}
+button.mini.lock.is-locked {
+  background: #354835;
+  color: #f4f8e9;
+}
+.mech-hint {
+  font-size: 11px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin-top: 9px;
+}
+.seg-cell {
+  min-height: 42px;
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  border-right: 1px solid #b5bba7;
+  background: var(--paper);
+  font-size: 12px;
+}
+.seg-cell:last-child {
+  border-right: 0;
+}
+.seg-cell small {
+  font: 10px "IBM Plex Mono", monospace;
+  color: var(--muted);
+}
+.seg-cell.on {
+  background: #354835;
+  color: #f4f8e9;
+}
+.seg-cell.on small {
+  color: #c9d6b6;
+}
+.segment-card {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 10px 12px 6px;
+  margin-bottom: 10px;
+  background: #f6f5ec;
+}
+.segment-card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.segment-card .dot {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #d8dcc8;
+  color: #4b5543;
+}
+.segment-card .dot.push {
+  background: #d9ee98;
+}
+.segment-card .dot.pull {
+  background: #eed9a6;
+}
+.range-row.compact {
+  grid-template-columns: 56px 1fr 52px;
+  min-height: 36px;
+  font-size: 11px;
+}
+.plan-box {
+  margin-top: 11px;
+  border: 1px solid #b5c39c;
+  border-radius: 5px;
+  background: #f1f5e2;
+  padding: 10px 12px;
+}
+.plan-reason {
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: #3d4f36;
+}
+.plan-steps {
+  margin: 9px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 7px;
+}
+.plan-steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+}
+.step-no {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #4d6747;
+  color: #f4f8e9;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  flex: none;
+}
+.step-residual {
+  margin-left: auto;
+  font: 10px "IBM Plex Mono", monospace;
+  color: var(--muted);
+}
+.scan-button.secondary {
+  background: var(--paper);
+  border-color: #8a967e;
+}
+.lock-report {
+  margin-top: 14px;
+  border-radius: 5px;
+  border: 1px solid;
+  padding: 12px 14px;
+  font-size: 12px;
+}
+.lock-report.pass {
+  background: #edf4dc;
+  border-color: #9db37e;
+}
+.lock-report.fail {
+  background: #f6e7e1;
+  border-color: #c79b8c;
+}
+.lock-report header {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 9px;
+}
+.lock-report ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+.lock-report li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.lock-report li.ok span {
+  color: #4d6f2c;
+}
+.lock-report li.bad span {
+  color: #a24b35;
+}
+.lock-report small {
+  display: block;
+  color: var(--muted);
+  margin-top: 2px;
+  font-size: 11px;
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  max-width: min(680px, 86vw);
+  background: #263527;
+  color: #eef3dd;
+  padding: 12px 18px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  box-shadow: 0 10px 30px rgba(20, 28, 18, 0.35);
+  z-index: 20;
+}
+
+/* ---------- 档案里的实际读数与背隙轨迹 ---------- */
+.finding-item {
+  display: block;
+  padding: 8px 2px;
+  border-bottom: 1px solid var(--line);
+}
+.finding-head {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 11px;
+}
+.finding-head span {
+  margin-left: auto;
+  color: var(--muted);
+}
+.finding-reading {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 10px;
+  margin: 7px 0 4px;
+  font-size: 10.5px;
+}
+.finding-reading dt {
+  color: var(--muted);
+  display: inline;
+}
+.finding-reading dd {
+  margin: 0;
+  display: inline;
+  font-family: "IBM Plex Mono", monospace;
+}
+.finding-reading div {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+.finding-trail {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.finding-trail summary {
+  cursor: pointer;
+}
+.finding-trail ol {
+  margin: 6px 0 2px;
+  padding-left: 4px;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+.finding-trail li {
+  display: flex;
+  gap: 7px;
+  line-height: 1.5;
+}
+.trail-t {
+  font-family: "IBM Plex Mono", monospace;
+  flex: none;
+  color: #7d8a72;
 }
 button:not(:disabled):hover {
   filter: brightness(0.97);
